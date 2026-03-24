@@ -1,0 +1,220 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input AddOrderItemInput {
+  menuItemId: String!
+  quantity: Float!
+}
+
+type AuthResponse {
+  access_token: String!
+  user: UserResponse!
+}
+
+input CreateMenuItemInput {
+  available: Boolean
+  category: String!
+  description: String
+  name: String!
+  price: Float!
+}
+
+input CreateOrderInput {
+  deliveryAddress: String!
+  restaurantId: String!
+}
+
+input CreatePaymentMethodInput {
+  expiryDate: String
+  isDefault: Boolean
+  lastFour: String
+  provider: String!
+  type: String!
+}
+
+input CreateRestaurantInput {
+  address: String!
+  country: String!
+  description: String
+  email: String
+  name: String!
+  phone: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type MenuItem {
+  available: Boolean!
+  category: String!
+  createdAt: DateTime!
+  description: String
+  id: String!
+  name: String!
+  price: Float!
+  restaurantId: String!
+  updatedAt: DateTime!
+}
+
+type Mutation {
+  addOrderItem(input: AddOrderItemInput!, orderId: ID!): OrderItem!
+  cancelOrder(id: ID!): Order!
+  createMenuItem(input: CreateMenuItemInput!, restaurantId: ID!): MenuItem!
+  createOrder(input: CreateOrderInput!): Order!
+  createPaymentMethod(input: CreatePaymentMethodInput!): PaymentMethod!
+  createRestaurant(input: CreateRestaurantInput!): Restaurant!
+  login(input: LoginInput!): AuthResponse!
+  processPayment(input: ProcessPaymentInput!): Payment!
+  register(input: RegisterInput!): AuthResponse!
+  removeMenuItem(id: ID!): MenuItem!
+  removeOrderItem(orderId: ID!, orderItemId: ID!): OrderItem!
+  removePaymentMethod(id: ID!): PaymentMethod!
+  removeRestaurant(id: ID!): Restaurant!
+  removeUser(id: ID!): User!
+  updateMenuItem(id: ID!, input: UpdateMenuItemInput!): MenuItem!
+  updateOrderStatus(id: ID!, status: String!): Order!
+  updatePaymentMethod(id: ID!, input: UpdatePaymentMethodInput!): PaymentMethod!
+  updateRestaurant(id: ID!, input: UpdateRestaurantInput!): Restaurant!
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+}
+
+type Order {
+  createdAt: DateTime!
+  deliveryAddress: String!
+  id: String!
+  items: [OrderItem!]
+  orderNumber: String!
+  restaurantId: String!
+  status: String!
+  totalAmount: Float!
+  updatedAt: DateTime!
+  userId: String!
+}
+
+type OrderItem {
+  createdAt: DateTime!
+  id: String!
+  menuItemId: String!
+  orderId: String!
+  price: Float!
+  quantity: Float!
+  updatedAt: DateTime!
+}
+
+type Payment {
+  amount: Float!
+  createdAt: DateTime!
+  id: String!
+  orderId: String!
+  paymentMethodId: String!
+  status: String!
+  transactionId: String
+  updatedAt: DateTime!
+}
+
+type PaymentMethod {
+  createdAt: DateTime!
+  expiryDate: String
+  id: String!
+  isDefault: Boolean!
+  lastFour: String
+  provider: String!
+  type: String!
+  updatedAt: DateTime!
+}
+
+input ProcessPaymentInput {
+  orderId: String!
+  paymentMethodId: String!
+}
+
+type Query {
+  order(id: ID!): Order
+  orderPayments(orderId: ID!): [Payment!]!
+  orders: [Order!]!
+  paymentMethod(id: ID!): PaymentMethod
+  paymentMethods: [PaymentMethod!]!
+  restaurant(id: ID!): Restaurant
+  restaurants: [Restaurant!]!
+  user(id: ID!): User
+  users: [User!]!
+}
+
+input RegisterInput {
+  country: String
+  email: String!
+  name: String!
+  password: String!
+  role: String
+}
+
+type Restaurant {
+  address: String!
+  country: String!
+  createdAt: DateTime!
+  description: String
+  email: String
+  id: String!
+  menuItems: [MenuItem!]
+  name: String!
+  phone: String
+  updatedAt: DateTime!
+}
+
+input UpdateMenuItemInput {
+  available: Boolean
+  category: String
+  description: String
+  name: String
+  price: Float
+}
+
+input UpdatePaymentMethodInput {
+  expiryDate: String
+  isDefault: Boolean
+  lastFour: String
+  provider: String
+  type: String
+}
+
+input UpdateRestaurantInput {
+  address: String
+  country: String
+  description: String
+  email: String
+  name: String
+  phone: String
+}
+
+input UpdateUserInput {
+  country: String
+  email: String
+  name: String
+  role: String
+}
+
+type User {
+  country: String!
+  createdAt: DateTime!
+  email: String!
+  id: String!
+  name: String!
+  role: String!
+  updatedAt: DateTime!
+}
+
+type UserResponse {
+  country: String!
+  email: String!
+  id: String!
+  name: String!
+  role: String!
+}
